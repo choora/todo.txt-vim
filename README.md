@@ -10,7 +10,8 @@ If your Vim installation does **not** have Python support, this plugin **will wo
 
 ### 分支版本主要特性
 
-- 添加 `g:done_done_path` 选择，可设置归档文件（通常名为 `done.txt`）绝对路径，不同 `todo.txt` 共用同一归档文件
+- 添加 `g:done_done_path` 选项，可设置归档文件（通常名为 `done.txt`）绝对路径，不同 `todo.txt` 共用同一归档文件
+- 添加 `<localleader>r` 快捷键删除当前任务优先级
 
 ### Quick install
 
