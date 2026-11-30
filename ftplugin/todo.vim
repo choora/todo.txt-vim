@@ -40,6 +40,8 @@ nnoremap <script> <silent> <buffer> <localleader>b :call todo#txt#prioritize_add
 vnoremap <script> <silent> <buffer> <localleader>b :call todo#txt#prioritize_add('B')<CR>
 nnoremap <script> <silent> <buffer> <localleader>c :call todo#txt#prioritize_add('C')<CR>
 vnoremap <script> <silent> <buffer> <localleader>c :call todo#txt#prioritize_add('C')<CR>
+nnoremap <script> <silent> <buffer> <localleader>r :call todo#txt#prioritize_remove()<CR>
+vnoremap <script> <silent> <buffer> <localleader>r :call todo#txt#prioritize_remove()<CR>
 
 " Insert date {{{2
 inoremap <script> <silent> <buffer> date<Tab> <C-R>=strftime("%Y-%m-%d")<CR>

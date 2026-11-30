@@ -18,7 +18,7 @@ endfunction
 
 " Functions {{{1
 function! s:remove_priority()
-    :s/^(\w)\s\+//ge
+    :s/^([a-zA-Z])\s\+//ge
 endfunction
 
 function! s:get_current_date()
@@ -127,6 +127,10 @@ endfunction
 
 function! todo#txt#prioritize_add_action(priority)
     execute 's/^\(([a-zA-Z]) \)\?/(' . a:priority . ') /'
+endfunction
+
+function! todo#txt#prioritize_remove()
+    :call s:remove_priority()
 endfunction
 
 " Modeline {{{1
