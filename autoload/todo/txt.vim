@@ -48,43 +48,45 @@ function! todo#txt#mark_all_as_done()
     :g!/^x /:call todo#txt#mark_as_done()
 endfunction
 
-function! s:append_to_file(file, lines)
-    let l:lines = []
-
-    " Place existing tasks in done.txt at the beggining of the list.
-    if filereadable(a:file)
-        call extend(l:lines, readfile(a:file))
-    endif
-
-    " Append new completed tasks to the list.
-    call extend(l:lines, a:lines)
-
-    " Write to file.
-    call writefile(l:lines, a:file)
-endfunction
-
 function! todo#txt#remove_completed()
-    " Check if we can write to done.txt before proceeding.
-
-    let l:target_dir = expand('%:p:h')
     let l:todo_file = expand('%:p')
-    " Check for user-defined g:todo_done_filename
-    if exists("g:todo_done_filename")
-        let l:todo_done_filename = g:todo_done_filename
-    elseif expand('%:t') == 'Todo.txt'
-        let l:todo_done_filename = 'Done.txt'
+
+    if !empty(get(g:, 'todo_done_path', ''))
+        let l:done_file = g:todo_done_path
     else
-        let l:todo_done_filename = 'done.txt'
+        if !empty(get(g:, 'todo_done_filename', ''))
+            let l:todo_done_filename = g:todo_done_filename
+        elseif expand('%:t') ==# 'Todo.txt'
+            let l:todo_done_filename = 'Done.txt'
+        else
+            let l:todo_done_filename = 'done.txt'
+        endif
+        let l:done_file = substitute(substitute(l:todo_file, 'todo.txt$', l:todo_done_filename, ''), 'Todo.txt$', l:todo_done_filename, '')
     endif
-    let l:done_file = substitute(substitute(l:todo_file, 'todo.txt$', l:todo_done_filename, ''), 'Todo.txt$', l:todo_done_filename, '')
-    if !filewritable(l:done_file) && !filewritable(l:target_dir)
-        echoerr "Can't write to file '" . l:todo_done_filename . "'"
+    if resolve(fnamemodify(l:done_file, ':p')) ==# resolve(l:todo_file)
+        echoerr 'Archive path matches the current file'
         return
     endif
 
     let l:completed = []
-    :g/^x /call add(l:completed, getline(line(".")))|d
-    call s:append_to_file(l:done_file, l:completed)
+    let l:line_numbers = []
+    for l:lnum in range(1, line('$'))
+        let l:text = getline(l:lnum)
+        if l:text =~# '^x '
+            call add(l:completed, l:text)
+            call add(l:line_numbers, l:lnum)
+        endif
+    endfor
+    " If the archive lacks a trailing newline, prepend one to the pending entries
+    " so the first entry starts on a new line
+    if !empty(l:completed) && getfsize(l:done_file) > 0 && readfile(l:done_file, 'b', -1) !=# ['']
+        call insert(l:completed, '')
+    endif
+    if !empty(l:completed) && writefile(l:completed, l:done_file, 'a') == 0
+        for l:lnum in reverse(l:line_numbers)
+            execute l:lnum . 'delete _'
+        endfor
+    endif
 endfunction
 
 function! todo#txt#sort_by_context() range
