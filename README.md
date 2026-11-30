@@ -8,6 +8,10 @@ A new feature was added to highlight dates in overdue tasks as an Error (as sugg
 
 If your Vim installation does **not** have Python support, this plugin **will work just fine** but this feature will be disabled.
 
+### 分支版本主要特性
+
+- 添加 `g:done_done_path` 选择，可设置归档文件（通常名为 `done.txt`）绝对路径，不同 `todo.txt` 共用同一归档文件
+
 ### Quick install
 
     git clone git://github.com/freitass/todo.txt-vim.git
