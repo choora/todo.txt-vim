@@ -36,7 +36,10 @@ CONTENTS                                                       *todo-contents*
 
 1.3 Date:                                                 *todo-commands-date*
 	`<localleader>d`   Set current task's creation date to the current date
+	`<localleader>rd`  Remove the task's creation date (normal or visual mode)
 	`date<tab>`        (Insert mode) Insert the current date
+
+	Date removal preserves the priority and dates within the task description.
 
 1.4 Mark as done:                                         *todo-commands-done*
 	`<localleader>x`   Mark current task as done

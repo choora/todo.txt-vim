@@ -21,6 +21,10 @@ function! s:remove_priority()
     :s/^(\w)\s\+//ge
 endfunction
 
+function! s:remove_date()
+    s/^\(([a-zA-Z]) \)\?\d\{2,4\}-\d\{2\}-\d\{2\} /\1/e
+endfunction
+
 function! s:get_current_date()
     return strftime('%Y-%m-%d')
 endfunction
@@ -35,7 +39,12 @@ function! todo#txt#replace_date()
                 \ exists('g:todo_existing_date') && g:todo_existing_date == 'n'
         return
     endif
-    execute 's/^\(([a-zA-Z]) \)\?\(\d\{2,4\}-\d\{2\}-\d\{2\} \)\?/\1' . s:get_current_date() . ' /'
+    call s:remove_date()
+    execute 's/^\(([a-zA-Z]) \)\?/\1' . s:get_current_date() . ' /'
+endfunction
+
+function! todo#txt#remove_date()
+    call s:remove_date()
 endfunction
 
 function! todo#txt#mark_as_done()
