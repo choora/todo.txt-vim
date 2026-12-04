@@ -64,6 +64,18 @@ for example or if perhaps you just don't have/want python for vim: >
   1 - Load (default)
   0 - Don't load
 
+                                                      *'g:todo_file_patterns'*
+Add filename patterns to the built-in todo.txt and done.txt detection rules.
+Patterns match the filename only, are case-sensitive, and use glob syntax
+(not regular expressions). An empty list adds no patterns. >
+  let g:todo_file_patterns = ['todo-*.txt', 'tasks-*.txt']
+<
+In Neovim Lua, set the option before opening task files: >
+  vim.g.todo_file_patterns = { "todo-*.txt", "tasks-*.txt" }
+<
+Use todo-*.txt to match todo-study.txt. The pattern todo-.*.txt matches names
+with a literal dot after the hyphen, such as todo-.study.txt.
+
                                                       *'g:todo_done_filename'*
 Specify a custom filename for completed todo entries to be archived to. Useful
 for compatibility with other todo.txt editors, or as a matter of preference:
